@@ -28,8 +28,87 @@
   </div>
 </nav> 
 </header>
-<main> 
-    <h1>Hola mundo <i class="bi bi-diagram-3-fill"></i> </h1>
+<main class="container"> 
+  <section class="text-center my-3">
+   <h1>Introduccion al DOM <i class="bi bi-diagram-3-fill"></i> </h1> 
+   <p>
+          El DOM es una representación del HTML como objetos en JavaScript. Nos
+          permite modificar elementos en la página mientras se ejecuta.
+        </p>
+  </section>
+  <section>
+        <h2 class="my-3">Herramientas para trabajar con el DOM</h2>
+        <h3>🔍 Selección de elementos:</h3>
+        <ul>
+          <li><code>getElementById('id')</code> → Selecciona por ID.</li>
+          <li>
+            <code>getElementsByClassName('clase')</code> → Devuelve colección
+            HTML.
+          </li>
+          <li>
+            <code>getElementsByTagName('tag')</code> → Devuelve por tipo de
+            etiqueta.
+          </li>
+          <li>
+            <code>querySelector('selector')</code> → Devuelve el primer elemento
+            que coincide.
+          </li>
+          <li>
+            <code>querySelectorAll('selector')</code> → Devuelve todos los que
+            coinciden.
+          </li>
+        </ul>
+        <h3>✏️ Modificar contenido:</h3>
+        <ul>
+          <li><code>textContent</code> agrega texto plano (más seguro).</li>
+          <li>
+            <code>innerHTML</code> interpreta HTML (⚠️ vulnerable a XSS si no se
+            controla).
+          </li>
+        </ul>
+
+        <h3>🎨 Manipular clases con classList:</h3>
+        <p>
+          classList es una propiedad de los elementos DOM que permite trabajar
+          fácilmente con las clases CSS. Devuelve un objeto con métodos útiles.
+        </p>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Método</th>
+                <th scope="col">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>element.classList.add("clase")</td>
+                <td>🟢 Añade una clase si no está presente.</td>
+              </tr>
+              <tr>
+                <td>element.classList.remove("clase")</td>
+                <td>🔴 Elimina una clase si está presente.</td>
+              </tr>
+              <tr>
+                <td>element.classList.toggle("clase")</td>
+                <td>ﾠ🔁 Alterna una clase: si está, la quita; si no está, la agrega.</td>
+              </tr>
+              <tr>
+                <td>element.classList.contains("clase")</td>
+                <td>ﾠ🔍 Devuelve true si el elemento tiene la clase.</td>
+              </tr>
+              <tr>
+                <td>element.classList.replace("vieja", "nueva")</td>
+                <td>🔄 Reemplaza una clase existente por otra.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>  
+
+
+
+
 </main>
 <footer class="text-center py-3 bg-secondary-subtle">
     <p>&copy; Todos los derechos reservados</p>
