@@ -12,21 +12,46 @@ function cambiarTitulo() {
 
 function modificarTituloH3() {
   console.log("desde la funcion modificar el titulo H3");
-  const tituloH3 = document.querySelector('#titulo')
-  console.log(tituloH3)
-  tituloH3.innerHTML = 'Titulo realizado con <b>InnerHTML</b>'
+  const tituloH3 = document.querySelector("#titulo");
+  console.log(tituloH3);
+  tituloH3.innerHTML = "Titulo realizado con <b>InnerHTML</b>";
 }
 
+const cargarNombres = (e) => {
+  e.preventDefault();
+  //===LOGICA===
+  //tomar el texto que escribimos en el imput
+  const inputNombre = document.querySelector("input");
+  console.log(inputNombre.value);
+  
+  //adicionar el nombre en la lista
+  //? Opcion 1: usar la opcion createElement
+  const li = document.createElement("li");
+  console.log(li); //<li></li>
+  li.textContent = inputNombre.value; // <li>Nombre que agregue al input</li>
+  li.className = "list-group-item";
+  //li.classList.add('list-group-item')
+  const lista = document.getElementById("listaNombres");
+  lista.appendChild(li);
+
+
+  //? Opcion 2: innerHTML
+  // lista.innerHTML += `<li class="list-group-item">${inputNombre.value}</li>`;
+  //limpiar el formulario
+  formulario.reset()
+};
 //agregar un evento desde js
 /*const btnInnerHTML = document.getElementsByClassName('btn-outline-warning')
 console.log(btnInnerHTML [0])*/
+//Variables globales
 const btnInnerHTML = document.querySelector(".btn-outline-warning");
-console.log(btnInnerHTML);
+const btnOcultar = document.querySelector(".btn-danger");
+const formulario = document.querySelector("form");
+console.log(formulario);
 
-//===REGLA DE SINTAXIS=== 
+//===REGLA DE SINTAXIS===
 //Si la funcion a invocar no tiene parametros, solo escribrir el nombre de la funcion sin ()
 btnInnerHTML.addEventListener("click", modificarTituloH3);
-
 /*Ejemplo con parametros
 
 function modificarTituloH3(a, b) {
@@ -37,5 +62,25 @@ btnInnerHTML.addEventListener("click", () => {
   modificarTituloH3("hola", "mundo");
 });
 */
+//Creo la funcion dentro
+btnOcultar.addEventListener("click", () => {
+  // Buscar parrafo
+  const parrafos = document.getElementsByTagName("p");
+  if (btnOcultar.textContent === "Ocultar elemento") {
+    //Ocultar el parrafo
+    parrafos[2].classList.add("d-none");
+    //modificar texto del boton
+    btnOcultar.textContent = "Mostrar elemento";
+  } else {
+    parrafos[2].classList.remove("d-none");
+    btnOcultar.textContent = "Ocultar elemento";
+  }
+});
 
-//===IMPORTANTE: El InnerHTML solo utilizasrlo si es necesario, simpre la mejor practica es in con textContent===
+//Creo la funcion poe fuera
+formulario.addEventListener("submit", cargarNombres);
+
+/*===IMPORTANTE PARA COLOCAR COMO CRITERIO EN CHAT GPT
+1) El InnerHTML solo utilizasrlo si es necesario, simpre la mejor practica es in con textContent
+2) Cuando me tengo que hacer cargo de un evento tengo dos caminos, hacerlo desde el index con "onclick" o hacerlo desde JS. A mi me agrada mas hacerlo de JS
+===*/

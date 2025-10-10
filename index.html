@@ -3,40 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Practica de conceptos del DOM"
-    />
+    <meta name="description" content="Practica de conceptos del DOM" />
     <meta name="author" content="Basilio Martinez" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="./css/style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
     <title>Practica DOM</title>
   </head>
   <body>
-
-<header>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container">
-    <a class="navbar-brand" href="./index.html">Practica DOM</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-<button class="btn btn-outline-primary">Cambiar de tema</button>
-    </div>
-  </div>
-</nav> 
-</header>
-<main class="container"> 
-  <section class="text-center my-3">
-   <h1>Introduccion al DOM <i class="bi bi-diagram-3-fill"></i> </h1> 
-   <p>
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">Practica DOM</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navbarNav"
+          >
+            <button class="btn btn-outline-primary">Cambiar de tema</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="text-center my-3">
+        <h1>Introduccion al DOM <i class="bi bi-diagram-3-fill"></i></h1>
+        <p>
           El DOM es una representación del HTML como objetos en JavaScript. Nos
           permite modificar elementos en la página mientras se ejecuta.
         </p>
-  </section>
-  <section>
+      </section>
+      <section>
         <h2 class="my-3">Herramientas para trabajar con el DOM</h2>
         <h3>🔍 Selección de elementos:</h3>
         <ul>
@@ -91,7 +106,10 @@
               </tr>
               <tr>
                 <td>element.classList.toggle("clase")</td>
-                <td>ﾠ🔁 Alterna una clase: si está, la quita; si no está, la agrega.</td>
+                <td>
+                  ﾠ🔁 Alterna una clase: si está, la quita; si no está, la
+                  agrega.
+                </td>
               </tr>
               <tr>
                 <td>element.classList.contains("clase")</td>
@@ -104,31 +122,60 @@
             </tbody>
           </table>
         </div>
-      </section>  
-<!--practica de DOM-->
-<section class="my-3">
-  <div class="row row-gap-3">
-    <div class="col-md-6">
-<div class="card">
-<h3 id="titulo">🐥 Hola soy un titulo</h3>
-<button class="btn btn-warning" onclick="cambiarTitulo()">Cambiar de titulo utilizando textContent</button>
-<button class="btn btn-outline-warning mt-3">Cambiar de titulo utilizando innerHTML</button>
-</div>
-    </div>
+      </section>
+      <!--practica de DOM-->
+      <section class="my-3">
+        <div class="row row-gap-3">
+          <div class="col-md-6">
+            <div class="card">
+              <h3 id="titulo">🐥 Hola soy un titulo</h3>
+              <button class="btn btn-warning" onclick="cambiarTitulo()">
+                Cambiar de titulo utilizando textContent
+              </button>
+              <button class="btn btn-outline-warning mt-3">
+                Cambiar de titulo utilizando innerHTML
+              </button>
+            </div>
+          </div>
 
-    <div class="col-md-6">
-<div class="card">
-<h3>🤖 Este parrafo sera ocultado </h3>
-<button class="btn btn-danger">Ocultar elemento</button>
-</div>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="text-center py-3 bg-secondary-subtle">
-    <p>&copy; Todos los derechos reservados</p>
-</footer>
-    
+          <div class="col-md-6">
+            <div class="card">
+              <p>🤖 Este parrafo sera ocultado</p>
+              <button class="btn btn-danger">Ocultar elemento</button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card">
+              <form>
+                <div class="mb-3">
+                  <label for="nombre" class="form-label"
+                    >Ingresa tu nombre</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    aria-describedby="nombre"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+              </form>
+              <ul class="list-group mt-3" id="listaNombres">
+                <!--<li class="list-group-item">prueba</li>-->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="text-center py-3 bg-secondary-subtle">
+      <p>&copy; Todos los derechos reservados</p>
+    </footer>
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
