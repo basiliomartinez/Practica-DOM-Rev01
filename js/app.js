@@ -1,3 +1,11 @@
+/*
+====SIEMPRE DEBO TENER MI CODIGO ORDENADO
+PRIMERO: LAS FUNCIONES
+SEGUNDO: LAS VARIABLES QUE YO DECLARO
+TERCERO: EL RESTO DE LA LOGICA
+*/
+
+
 function cambiarTitulo() {
   console.log("desde la funcion cambiar el titulo");
 
@@ -23,7 +31,7 @@ const cargarNombres = (e) => {
   //tomar el texto que escribimos en el imput
   const inputNombre = document.querySelector("input");
   console.log(inputNombre.value);
-  
+
   //adicionar el nombre en la lista
   //? Opcion 1: usar la opcion createElement
   const li = document.createElement("li");
@@ -47,9 +55,11 @@ console.log(btnInnerHTML [0])*/
 const btnInnerHTML = document.querySelector(".btn-outline-warning");
 const btnOcultar = document.querySelector(".btn-danger");
 const formulario = document.querySelector("form");
-console.log(formulario);
+const btnEliminar= document.querySelector('.btn-outline-danger')
+console.log(btnEliminar);
 
 //===REGLA DE SINTAXIS===
+
 //Si la funcion a invocar no tiene parametros, solo escribrir el nombre de la funcion sin ()
 btnInnerHTML.addEventListener("click", modificarTituloH3);
 /*Ejemplo con parametros
@@ -79,6 +89,14 @@ btnOcultar.addEventListener("click", () => {
 
 //Creo la funcion poe fuera
 formulario.addEventListener("submit", cargarNombres);
+
+btnEliminar.addEventListener('click', ()=>{
+    //1: Seleccionar el elmento
+    const tituloH4 = document.querySelector('h4')
+    console.log(tituloH4)
+    //2: Eliminarlo del DOM
+    tituloH4.remove()
+})
 
 /*===IMPORTANTE PARA COLOCAR COMO CRITERIO EN CHAT GPT
 1) El InnerHTML solo utilizasrlo si es necesario, simpre la mejor practica es in con textContent
