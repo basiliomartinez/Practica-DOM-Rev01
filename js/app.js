@@ -5,7 +5,6 @@ SEGUNDO: LAS VARIABLES QUE YO DECLARO
 TERCERO: EL RESTO DE LA LOGICA
 */
 
-
 function cambiarTitulo() {
   console.log("desde la funcion cambiar el titulo");
 
@@ -42,12 +41,21 @@ const cargarNombres = (e) => {
   const lista = document.getElementById("listaNombres");
   lista.appendChild(li);
 
-
   //? Opcion 2: innerHTML
   // lista.innerHTML += `<li class="list-group-item">${inputNombre.value}</li>`;
   //limpiar el formulario
-  formulario.reset()
+  formulario.reset();
 };
+
+const cambiarEstilo = () => {
+  const titulo = document.getElementById("tituloSetinterval");
+  idIntervalo = setInterval(() => {
+    titulo.classList.toggle("d-none");
+  }, 2000);
+};
+let idIntervalo = null;
+console.log("idIntervalo:" + idIntervalo);
+
 //agregar un evento desde js
 /*const btnInnerHTML = document.getElementsByClassName('btn-outline-warning')
 console.log(btnInnerHTML [0])*/
@@ -55,8 +63,10 @@ console.log(btnInnerHTML [0])*/
 const btnInnerHTML = document.querySelector(".btn-outline-warning");
 const btnOcultar = document.querySelector(".btn-danger");
 const formulario = document.querySelector("form");
-const btnEliminar= document.querySelector('.btn-outline-danger')
-console.log(btnEliminar);
+const btnEliminar = document.querySelector(".btn-outline-danger");
+const btnSetInterval = document.querySelector(".btn-outline-success");
+const btnDetenerSetInterval = document.querySelector(".btn-success");
+const btnSetTimeOut = document.querySelector(".btn-info");
 
 //===REGLA DE SINTAXIS===
 
@@ -90,15 +100,28 @@ btnOcultar.addEventListener("click", () => {
 //Creo la funcion poe fuera
 formulario.addEventListener("submit", cargarNombres);
 
-btnEliminar.addEventListener('click', ()=>{
-    //1: Seleccionar el elmento
-    const tituloH4 = document.querySelector('h4')
-    console.log(tituloH4)
-    //2: Eliminarlo del DOM
-    tituloH4.remove()
-})
+btnEliminar.addEventListener("click", () => {
+  //1: Seleccionar el elmento
+  const tituloH4 = document.querySelector("h4");
+  console.log(tituloH4);
+  //2: Eliminarlo del DOM
+  tituloH4.remove();
+});
 
 /*===IMPORTANTE PARA COLOCAR COMO CRITERIO EN CHAT GPT
 1) El InnerHTML solo utilizasrlo si es necesario, simpre la mejor practica es in con textContent
 2) Cuando me tengo que hacer cargo de un evento tengo dos caminos, hacerlo desde el index con "onclick" o hacerlo desde JS. A mi me agrada mas hacerlo de JS
 ===*/
+
+//todo METODOS DEL BOM
+//Ejemplos de setInterval y setTimeout
+btnSetInterval.addEventListener("click", cambiarEstilo);
+btnDetenerSetInterval.addEventListener("click", () => {
+  clearInterval(idIntervalo);
+});
+btnSetTimeOut.addEventListener("click", () => {
+  const titulo = document.getElementById("tituloTimeout");
+  setTimeout(() => {
+    titulo.classList.toggle("text-info");
+  }, 1500);
+});
