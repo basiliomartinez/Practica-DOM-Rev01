@@ -125,3 +125,20 @@ btnSetTimeOut.addEventListener("click", () => {
     titulo.classList.toggle("text-info");
   }, 1500);
 });
+
+
+//====Para crear esta logica utilizamos DOM y BOM=====
+setInterval(() => {
+  const fecha = new Date();
+  //console.log(fecha)
+  //console.log(fecha.getHours())
+  //console.log(fecha.getMinutes())
+  //console.log(fecha.getMonth())
+  //console.log(fecha.getDay())
+  //console.log(fecha.getHours())
+
+  //console.log(`${fecha.getHours()}: ${fecha.getMinutes()}: ${fecha.getSeconds()}`)
+
+  const reloj = document.getElementById("reloj");
+  reloj.textContent = `${fecha.getHours()}: ${fecha.getMinutes()}: ${fecha.getSeconds()}`;
+}, 1000);
